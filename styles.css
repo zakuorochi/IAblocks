@@ -3,3 +3,82 @@
 @media(max-width:800px){.wrap{width:calc(100% - 32px)}.nav{min-height:66px}.menu{display:block}.nav nav{display:none;position:absolute;top:66px;left:0;right:0;background:white;padding:16px;box-shadow:0 10px 20px #142b5f17;flex-direction:column;align-items:stretch;font-size:15px}.nav nav.open{display:flex}.nav nav a{padding:7px}.hero{padding:42px 0}.hero-grid,.demo-panels,.case,.white-label,.about,.faq,.contact-grid,.industry-card{grid-template-columns:1fr;gap:22px}.hero h1{font-size:clamp(38px,8.4vw,58px)}.hero-visual{max-width:500px;width:100%;margin:auto}.section-head{display:block;margin-bottom:24px}.section-head>p{max-width:none}.three{grid-template-columns:1fr 1fr}.demo-panels{padding:13px}.engine-panel{padding:14px}.demo-toolbar{padding:14px}.demo-toolbar strong{font-size:13px}.progress{padding:0 14px 10px}.demo-cta{align-items:flex-start;flex-direction:column}.architecture{flex-direction:column;align-items:stretch}.arrow{transform:rotate(90deg);text-align:center;line-height:1}.arch-core{min-width:0}.arch-col{width:100%}.contact-grid{gap:28px}section.wrap,.soft,.demo-section,.contact{padding:55px 0}.about img{width:200px}.footer-bottom{gap:8px;flex-direction:column}.metrics strong{font-size:17px}}
 @media(max-width:480px){.grid.three,.grid.four,.agent-grid{grid-template-columns:1fr}.hero-visual{padding:16px}.actions .btn{width:100%}.controls{gap:4px}.controls button{width:32px;height:38px;font-size:16px}.phone{border-width:5px}.messages{height:400px}.demo-toolbar{gap:6px}.agent-grid .auram-card{padding-right:40%}.auram-card img{right:0;width:43%}.customizer,.form-grid{grid-template-columns:1fr}.contact-form{padding:16px}.footer-grid{grid-template-columns:1fr}.industry-card{padding:16px}.case-visual{min-height:280px}.case-visual strong{font-size:34px}.engine-live{display:none}.hero-top{font-size:10px}.brand img{width:53px}.brand{font-size:20px}.metrics strong{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+
+/* Mobile and touch QA: preserve the desktop composition while avoiding
+   min-content overflow, nested vertical scrolling and tiny tap targets. */
+.hero-grid>*,.demo-panels>*,.grid>*,.agent-grid>*,.industry-card>*,.case>*,.white-label>*,.about>*,.faq>*,.contact-grid>*,.form-grid>*{min-width:0}
+.footer-grid a,.legal-container,.contact-grid p{overflow-wrap:anywhere}
+@media(max-width:1080px){
+ .nav{min-height:66px}
+ .menu{display:block;min-height:44px;flex:none}
+ .nav nav{display:none;position:absolute;top:66px;left:0;right:0;background:white;padding:12px 16px 16px;box-shadow:0 10px 20px #142b5f17;flex-direction:column;align-items:stretch;font-size:15px;gap:3px;max-height:calc(100dvh - 66px);overflow-y:auto}
+ .nav nav.open{display:flex}
+ .nav nav a{padding:11px 12px;min-height:44px}
+}
+@media(max-width:800px){
+ html{scroll-padding-top:80px}
+ .hero-grid,.demo-panels,.case,.white-label,.about,.faq,.contact-grid,.industry-card{grid-template-columns:minmax(0,1fr)}
+ .hero{padding:34px 0 40px}
+ .hero h1{font-size:clamp(35px,8vw,58px)}
+ .lead{font-size:17px}
+ .demo-toolbar{align-items:flex-start;flex-wrap:wrap;gap:12px}
+ .demo-toolbar>div:first-child{flex:1 1 160px;min-width:0}
+ .controls{gap:8px;flex:none}
+ .controls button{width:44px;height:44px;font-size:19px}
+ .progress{padding-bottom:10px;gap:5px}
+ .progress button{height:28px;background:transparent}
+ .progress button::before{inset:10px 0;background:#334661;border-radius:3px}
+ .progress button.done::before{background:#00b8ac}
+ .progress button.active::before{background:#5be4d6}
+ .demo-panels{gap:20px}
+ .phone{width:100%;max-width:365px}
+ .messages{height:auto;min-height:270px;overflow:visible}
+ .carousel{max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain}
+ .product-card{flex-basis:clamp(168px,58vw,205px);min-width:0}
+ .product-card strong,.cart{font-size:13px}
+ .product-card button,.mini-btn{min-height:44px;font-size:13px;text-align:center}
+ .product-card select{min-height:44px;font-size:16px}
+ .qty button{width:36px;height:44px}
+ .tabs button{min-height:44px}
+ .customizer input,.customizer select,.contact-form input,.contact-form select,.contact-form textarea{font-size:16px}
+ .consent{display:grid;grid-template-columns:20px minmax(0,1fr);align-items:start;gap:7px}
+ .consent input{width:18px;height:18px;margin-top:3px}
+ .consent a{grid-column:2}
+ dialog{max-height:calc(100dvh - 24px);overflow:auto}
+ .close{width:44px;height:44px}
+}
+@media(max-width:480px){
+ .hero h1{font-size:clamp(34px,9.2vw,44px)}
+ .nav{gap:8px}
+ .brand{gap:3px}
+ .brand img{width:48px}
+ .actions{margin:22px 0 16px}
+ .hero-visual{padding:14px}
+ .hero-cart{gap:5px;flex-wrap:wrap}
+ .hero-cart strong{font-size:22px}
+ .hero-products strong,.hero-products small{margin-inline:7px}
+ .demo-toolbar{padding:12px}
+ .demo-toolbar>div:first-child{flex-basis:100%}
+ .controls{width:100%;justify-content:space-between}
+ .controls button{flex:1}
+ .demo-panels{padding:10px}
+ .panel-label{letter-spacing:.045em;font-size:10px}
+ .phone{border-width:4px;border-radius:23px}
+ .messages{padding:9px}
+ .phone-head{gap:8px;padding:9px}
+ .engine-panel{padding:12px}
+ .engine-top{gap:8px}
+ .engine-mark{width:38px;height:38px}
+ .engine-step{padding:9px 8px;gap:8px}
+ .metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ .metrics>div{padding:7px 5px}
+ .metrics strong{font-size:clamp(12px,3.4vw,15px)}
+ .metrics small{font-size:10px}
+ .agent-grid .auram-card{padding:22px;display:flex;flex-direction:column;min-height:0}
+ .auram-card img{position:relative;right:auto;bottom:auto;width:160px;height:190px;align-self:center;margin:8px auto -22px;object-fit:contain;object-position:bottom}
+ .case-visual{min-height:255px}
+ .case-visual>div{left:14px;bottom:15px}
+ .case-visual strong{font-size:30px}
+ .customizer{padding:16px}
+ .form-grid{min-width:0}
+}
