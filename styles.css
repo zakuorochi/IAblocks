@@ -82,3 +82,21 @@
  .customizer{padding:16px}
  .form-grid{min-width:0}
 }
+
+/* Planes comerciales */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.plan{background:white;border:1px solid var(--border);border-radius:var(--radius);padding:clamp(16px,2vw,28px);display:flex;flex-direction:column}
+.plan:nth-child(2){border-color:var(--blue);box-shadow:0 10px 30px #142b5f10}
+.plan h3{margin-bottom:4px}
+.plan strong{color:var(--deep);font-size:38px;letter-spacing:-.05em}
+.plan:nth-child(2) strong{color:var(--blue)}
+.plan dl{margin:0 0 22px;font-size:14px}
+.plan dl div{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:43px;padding:9px 0;border-top:1px solid var(--border)}
+.plan dt,.plan .excluded{color:var(--text-muted);font-weight:400}
+.plan dd{text-align:right;font-weight:650;margin:0;flex-shrink:0}
+.plan .btn{margin-top:auto}
+.plan:not(:nth-child(2)) .btn:not(:hover){color:var(--blue);background:white}
+.plans-note{font-size:14px;margin:20px 0 0}
+@media(max-width:1150px) and (min-width:961px){.plan dl{font-size:13px}.plan dl div{min-height:60px}}
+@media(max-width:960px){.plans{grid-template-columns:1fr}.plan{padding:22px}}
+@media(max-width:390px){.plan{padding:14px}.plan dl{font-size:13px}.plan dd{flex-shrink:1}}
